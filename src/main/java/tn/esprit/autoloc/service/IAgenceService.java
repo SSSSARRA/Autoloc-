@@ -10,6 +10,10 @@ public interface IAgenceService {
     Agence afficherAgenceById(Long id);
     List<Agence> afficherAllAgence();
     void supprimerAgence(Long id);
+    Agence ajouterAgenceEtAffecterVehicules(Agence agence);
+    List<Agence> rechercherParVille(String ville);        // 4
+    List<Agence> rechercherNomSeTerminePar(String chaine); // 7
+
 
 
 }

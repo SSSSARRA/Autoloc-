@@ -9,7 +9,7 @@ import java.util.List;
 
 @Service
 @AllArgsConstructor
-public class IClientServiceImp implements IClientService{
+public class ClientServiceImp implements IClientService{
     private final ClientRespository clientRespository;
     @Override
     public Client ajouterClient(Client client) {

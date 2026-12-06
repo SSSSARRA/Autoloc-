@@ -10,7 +10,7 @@ import java.util.List;
 @Service
 @AllArgsConstructor
 
-public class IContratServiceImp implements IContartService{
+public class ContratServiceImp implements IContratService {
     private final ContratRepository contratRepository;
     @Override
     public Contrat ajouterContrat(Contrat contrat) {
@@ -33,7 +33,7 @@ public class IContratServiceImp implements IContartService{
     }
 
     @Override
-    public void supprimerContratt(Long id) {
+    public void supprimerContrat(Long id) {
         contratRepository.deleteById(id);
 
     }

@@ -8,6 +8,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name = "vehicule")
@@ -30,10 +31,17 @@ public class Vehicule {
     private CategorieVehicule categorie;
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal tarifJournalier;
+
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private StatutVehicule statut;
 
     @ManyToMany(fetch = FetchType.EAGER)
-    List <Equipement> equipements=new ArrayList<>();
+    @JsonIgnoreProperties("vehicules")
+    List<Equipement> equipements = new ArrayList<>();
+
+    @ManyToOne
+    @JsonIgnoreProperties("vehicules")
+    Agence agence;
 }
